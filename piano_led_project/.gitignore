@@ -1,0 +1,5 @@
+node_modules
+dist
+*.local
+.venv-transcribe
+__pycache__

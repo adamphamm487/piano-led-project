@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pi simulator · Piano Visualizer</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; }
+      body {
+        display: flex; flex-direction: column;
+        font: 13px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif;
+        background: #0d0e11; color: #d8d8d8;
+      }
+      header {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 16px;
+        padding: 6px 12px; background: #1b2a20; border-bottom: 1px solid #2e6b45;
+      }
+      header strong { color: #7ee0a0; }
+      .muted { color: #8a8f99; }
+      #app { flex: 1; width: 100%; border: 0; min-height: 0; }
+      #leds { height: 26px; background: #101012; display: block; width: 100%; }
+      #piano { height: 72px; display: block; width: 100%; cursor: pointer; touch-action: none; }
+      #log {
+        height: 0; overflow: hidden; margin: 0; padding: 0 12px; background: #08090b;
+        font: 11px/1.5 ui-monospace, Consolas, monospace; color: #8fb79c; white-space: pre;
+      }
+      #log.open { height: 96px; padding: 4px 12px; overflow-y: auto; }
+      button { background: #24342a; color: inherit; border: 1px solid #2e6b45; border-radius: 4px; padding: 2px 8px; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Pi simulator</strong>
+      <span class="muted">Stands in for Piano LED Visualizer's Practice page. The strip below is the LEDs.</span>
+      <span id="hands"></span>
+      <label title="Like the Pi's Velocity LED mode"><input id="velocity" type="checkbox" /> Velocity brightness</label>
+      <span id="focus" class="muted"></span>
+      <button id="toggle-log">Messages</button>
+    </header>
+    <iframe id="app" src="/" title="Piano Visualizer"></iframe>
+    <canvas id="leds"></canvas>
+    <canvas id="piano"></canvas>
+    <pre id="log"></pre>
+    <script type="module" src="/src/sim/piSimulator.ts"></script>
+  </body>
+</html>

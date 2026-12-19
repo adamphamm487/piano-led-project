@@ -1,0 +1,72 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  display: flex;
+  flex-direction: column;
+  font: 14px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: #16181d;
+  color: #e6e6e6;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: #1f2229;
+  border-bottom: 1px solid #2c3039;
+}
+.button {
+  display: inline-block;
+  padding: 5px 12px;
+  border: 1px solid #3a3f4b;
+  border-radius: 6px;
+  background: #2a2e37;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.button:hover { background: #343944; }
+.button.primary { background: #c2185b; border-color: #c2185b; min-width: 72px; }
+.button.primary:hover { background: #d81b60; }
+.group { display: inline-flex; align-items: center; gap: 4px; }
+.time { font-variant-numeric: tabular-nums; min-width: 90px; white-space: nowrap; }
+#seek { flex: 1 1 160px; min-width: 120px; accent-color: #c2185b; }
+select { background: #2a2e37; color: inherit; border: 1px solid #3a3f4b; border-radius: 4px; padding: 3px; }
+.recording { padding: 2px 8px; border: 1px solid #3a3f4b; border-radius: 6px; gap: 10px; }
+#recording-name { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; vertical-align: bottom; }
+.offset { width: 64px; background: #2a2e37; color: inherit; border: 1px solid #3a3f4b; border-radius: 4px; padding: 2px 4px; }
+.pi { padding: 2px 8px; border: 1px solid #2e6b45; border-radius: 6px; gap: 8px; }
+.pi-dot { width: 8px; height: 8px; border-radius: 50%; background: #43d17a; display: inline-block; }
+.mic { gap: 6px; }
+.meter { width: 40px; height: 6px; background: #2a2e37; border-radius: 3px; overflow: hidden; display: inline-block; }
+.meter > span { display: block; height: 100%; width: 0; background: #43d17a; transition: width 60ms linear; }
+#mic-sensitivity { width: 60px; }
+.heard { min-width: 5ch; font-variant-numeric: tabular-nums; }
+.muted { color: #8a8f99; font-size: 12px; }
+.title { margin-left: auto; color: #8a8f99; }
+
+.layout {
+  flex: 1;
+  display: grid;
+  grid-template-rows: 45% 55%;
+  min-height: 0;
+}
+.sheet {
+  position: relative;
+  overflow-y: auto;
+  background: #fff;
+  color: #222;
+}
+.sheet-message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  color: #666;
+}
+.falling { position: relative; min-height: 0; }
+.falling canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }

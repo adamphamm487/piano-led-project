@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Piano Visualizer</title>
+  </head>
+  <body>
+    <header class="toolbar">
+      <label class="button" title="Open a song (MIDI or MusicXML), a recording (MP3, WAV, ...), or both at once">
+        Open files
+        <input id="file" type="file" multiple hidden
+          accept=".mid,.midi,.xml,.musicxml,.mxl,.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.flac,.webm" />
+      </label>
+      <button id="play" class="button primary">Play</button>
+      <span id="time" class="time">0:00 / 0:00</span>
+      <input id="seek" type="range" min="0" max="1000" value="0" step="1" />
+      <label>
+        Speed
+        <select id="speed">
+          <option value="0.25">25%</option>
+          <option value="0.5">50%</option>
+          <option value="0.75">75%</option>
+          <option value="1" selected>100%</option>
+          <option value="1.25">125%</option>
+          <option value="1.5">150%</option>
+        </select>
+      </label>
+      <span class="group">
+        <button id="loop-a" class="button" title="Set loop start at current time">A</button>
+        <button id="loop-b" class="button" title="Set loop end at current time">B</button>
+        <button id="loop-clear" class="button" title="Clear loop">✕</button>
+        <span id="loop-label" class="muted"></span>
+      </span>
+      <label title="Wait mode: the song stops at each note until you play it. You can also start it by playing the first notes.">
+        <input id="wait" type="checkbox" checked /> Wait
+      </label>
+      <label title="Play the notes with the built-in synth (not in Wait mode: then you play them)"><input id="synth" type="checkbox" checked /> Synth</label>
+      <span id="recording-group" class="group recording" hidden>
+        <label title="Play the recording"><input id="recording-on" type="checkbox" checked /> <span id="recording-name"></span></label>
+        <label title="Notes ahead of the sound? Increase. Notes behind? Decrease.">
+          Sync <input id="recording-offset" type="number" value="0" step="10" class="offset" /> ms
+        </label>
+        <button id="recording-remove" class="button" title="Remove the recording">✕</button>
+      </span>
+      <label title="Play with your computer keyboard: rows Z–/ and Q–] are piano keys (from C3 and C4). ← → change octave.">
+        <input id="keys" type="checkbox" checked /> ⌨ <span id="keys-range" class="muted"></span>
+      </label>
+      <span class="group mic" title="Play an acoustic piano: the microphone hears the notes the song is waiting for (Wait mode)">
+        <label><input id="mic" type="checkbox" /> 🎤 Mic</label>
+        <span class="meter"><span id="mic-level"></span></span>
+        <input id="mic-sensitivity" type="range" min="0" max="1" step="0.05" value="0.5"
+          title="Microphone sensitivity. Lower it if notes count that you didn't play; raise it if your notes are missed." />
+        <span id="mic-heard" class="muted heard"></span>
+      </span>
+      <span class="group" title="Hand colours, on screen and on the Pi's LEDs">
+        <label>R <select id="color-right"></select></label>
+        <label>L <select id="color-left"></select></label>
+      </span>
+      <span id="pi-group" class="group pi" hidden>
+        <span class="pi-dot"></span>Pi
+        <label title="Light the song's notes on the piano's LEDs"><input id="leds" type="checkbox" checked /> LEDs</label>
+      </span>
+      <span id="title" class="title"></span>
+    </header>
+    <main class="layout">
+      <section id="sheet" class="sheet">
+        <div id="sheet-message" class="sheet-message" hidden></div>
+        <div id="osmd"></div>
+      </section>
+      <section class="falling">
+        <canvas id="falling"></canvas>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
